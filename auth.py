@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 
 from databasebackend import get_db
-from schemas import UserRegister, TokenResponse
 from services import UserService, UserServiceError
 from deps import get_current_user
 from schemas import UserRegister, TokenResponse, ChangePasswordRequest

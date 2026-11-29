@@ -29,8 +29,22 @@ def test_get_users(client):
 
 
 def test_create_user_admin_style(client):
-    """Test bikin user baru tanpa password (POST /users)."""
+    """Test bikin user baru tanpa password (POST /users) — ADMIN ONLY."""
     token, _ = _register_and_login(client)
+
+    # Jadikan user ini admin langsung di DB (belum ada endpoint "jadikan admin")
+    from databasebackend import get_db
+    with get_db() as conn:
+        cur = conn.cursor()
+        cur.execute("UPDATE users SET role = 'admin' WHERE email = 'budi@mail.com'")
+        cur.close()
+
+    # Login ulang supaya token baru bawa role "admin"
+    login = client.post("/auth/login", data={
+        "username": "budi@mail.com", "password": "rahasia123"
+    })
+    token = login.json()["access_token"]
+
     response = client.post("/users", json={
         "name": "Ani", "email": "ani@mail.com"
     }, headers={"Authorization": f"Bearer {token}"})
@@ -38,6 +52,15 @@ def test_create_user_admin_style(client):
     data = response.json()
     assert data["data"]["name"] == "Ani"
 
+def test_create_user_bukan_admin_403(client):
+    """Test user biasa bikin user → 403."""
+    token, _ = _register_and_login(client)   # Budi = user biasa
+
+    response = client.post("/users", json={
+        "name": "Ani", "email": "ani@mail.com"
+    }, headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 403
+    assert "Cuma admin" in response.json()["detail"]
 
 def test_get_user_by_id(client):
     token, user_id = _register_and_login(client)
