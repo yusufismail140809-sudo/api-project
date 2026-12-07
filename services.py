@@ -87,6 +87,9 @@ class UserService:
             raise UserServiceError("User gak ketemu", 404)
         return user
 
+    def get_admins(self) -> list:
+        return self.repo.get_admins()
+
     # --- CREATE (admin-style, tanpa password) ---
     def create_user(self, name: str, email: str, requester: dict) -> dict:
         if requester.get("role") != "admin":

@@ -48,6 +48,13 @@ def get_user_stats():
         stats = svc.get_stats()
     return stats
 
+@app.get("/users/admins")
+def get_admin_users():
+    with get_db() as conn:
+        svc = UserService(conn)
+        admins = svc.get_admins()
+    return {"data": admins}
+
 @app.get("/users/{user_id}", response_model=UserResponse)
 def get_user_by_id(user_id: int):
     with get_db() as conn:

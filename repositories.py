@@ -24,6 +24,13 @@ class UserRepository:
         cur.close()
         return dict(row) if row else None
 
+    def get_admins(self) -> List[Dict[str, Any]]:
+        cur = self._cursor()
+        cur.execute("SELECT id, kode, name, email, role, created_at FROM users WHERE role = 'admin'")
+        rows = [dict(r) for r in cur.fetchall()]
+        cur.close()
+        return rows
+
     def count_stats(self) -> Dict[str, int]:
         cur = self._cursor()
         cur.execute(
