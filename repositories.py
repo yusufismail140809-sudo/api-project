@@ -140,3 +140,26 @@ class UserRepository:
         updated = cur.rowcount > 0
         cur.close()
         return updated
+    
+        # --- PASSWORD RESET TOKEN ---
+    def save_reset_token(self, user_id: int, token: str, expires_at) -> bool:
+        cur = self._cursor()
+        cur.execute(
+            "INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES (%s, %s, %s)",
+            (user_id, token, expires_at),
+        )
+        cur.close()
+        return True
+
+    def get_reset_token(self, token: str) -> Optional[Dict[str, Any]]:
+        cur = self._cursor()
+        cur.execute("SELECT * FROM password_reset_tokens WHERE token = %s", (token,))
+        row = cur.fetchone()
+        cur.close()
+        return dict(row) if row else None
+
+    def delete_reset_token(self, token: str) -> bool:
+        cur = self._cursor()
+        cur.execute("DELETE FROM password_reset_tokens WHERE token = %s", (token,))
+        cur.close()
+        return True

@@ -42,3 +42,10 @@ class UserResponse(BaseModel):
 
 class UserSingleResponse(BaseModel):
     data: UserResponse
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str = Field(..., min_length=6)
