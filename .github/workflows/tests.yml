@@ -39,6 +39,20 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+          - name: Create .env.test file
+        run: |
+          echo "DATABASE_URL=postgresql://postgres:rahasia123@localhost:5432/belajarbackend_test" >> .env.test
+          echo "SECRET_KEY=rahasia-negara-jangan-dibocorin" >> .env.test
+          echo "ALGORITHM=HS256" >> .env.test
+          echo "ACCESS_TOKEN_EXPIRE_MINUTES=60" >> .env.test
+          echo "MAIL_USERNAME=dummy_user" >> .env.test
+          echo "MAIL_PASSWORD=dummy_pass" >> .env.test
+          echo "MAIL_FROM=noreply@apiproject.com" >> .env.test
+          echo "MAIL_PORT=2525" >> .env.test
+          echo "MAIL_SERVER=sandbox.smtp.mailtrap.io" >> .env.test
+          echo "MAIL_STARTTLS=True" >> .env.test
+          echo "MAIL_SSL_TLS=False" >> .env.test
+
     - name: Run tests
       env:
         DATABASE_URL: postgresql://postgres:rahasia123@localhost:5432/belajarbackend
