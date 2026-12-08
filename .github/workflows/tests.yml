@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     services:
@@ -16,7 +16,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: rahasia123
-          POSTGRES_DB: belajarbackend
+          POSTGRES_DB: belajarbackend_test
         ports:
           - 5432:5432
         options: >-
@@ -26,38 +26,32 @@ jobs:
           --health-retries 5
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
-
+        python-version: "3.11"
+        
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-
-          - name: Create .env.test file
-        run: |
-          echo "DATABASE_URL=postgresql://postgres:rahasia123@localhost:5432/belajarbackend_test" >> .env.test
-          echo "SECRET_KEY=rahasia-negara-jangan-dibocorin" >> .env.test
-          echo "ALGORITHM=HS256" >> .env.test
-          echo "ACCESS_TOKEN_EXPIRE_MINUTES=60" >> .env.test
-          echo "MAIL_USERNAME=dummy_user" >> .env.test
-          echo "MAIL_PASSWORD=dummy_pass" >> .env.test
-          echo "MAIL_FROM=noreply@apiproject.com" >> .env.test
-          echo "MAIL_PORT=2525" >> .env.test
-          echo "MAIL_SERVER=sandbox.smtp.mailtrap.io" >> .env.test
-          echo "MAIL_STARTTLS=True" >> .env.test
-          echo "MAIL_SSL_TLS=False" >> .env.test
-
-    - name: Run tests
-      env:
-        DATABASE_URL: postgresql://postgres:rahasia123@localhost:5432/belajarbackend
-        SECRET_KEY: test-secret-key-cuma-buat-testing
-        ALGORITHM: HS256
-        ACCESS_TOKEN_EXPIRE_MINUTES: 60
+        
+    - name: Create .env.test file
+      run: |
+        echo "DATABASE_URL=postgresql://postgres:rahasia123@localhost:5432/belajarbackend_test" > .env.test
+        echo "SECRET_KEY=rahasia-negara-jangan-dibocorin" >> .env.test
+        echo "ALGORITHM=HS256" >> .env.test
+        echo "ACCESS_TOKEN_EXPIRE_MINUTES=60" >> .env.test
+        echo "MAIL_USERNAME=dummy_user" >> .env.test
+        echo "MAIL_PASSWORD=dummy_pass" >> .env.test
+        echo "MAIL_FROM=noreply@apiproject.com" >> .env.test
+        echo "MAIL_PORT=2525" >> .env.test
+        echo "MAIL_SERVER=sandbox.smtp.mailtrap.io" >> .env.test
+        echo "MAIL_STARTTLS=True" >> .env.test
+        echo "MAIL_SSL_TLS=False" >> .env.test
+        
+    - name: Run pytest
       run: |
         pytest tests/ -v
