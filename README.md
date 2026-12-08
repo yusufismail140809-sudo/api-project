@@ -11,7 +11,9 @@ Saya sengaja nggak pakai ORM (kayak SQLAlchemy) biar bisa langsung ngerasain nul
 - **Manajemen User**: List (dengan pagination & search), Detail, Tambah, Edit, Hapus.
 - **Otorisasi**: Endpoint tertentu butuh login. Beberapa aksi (kayak nambah user baru) khusus role `admin`.
 - **Filtering data**: Nyaring `password_hash` biar nggak ikut kebalikin ke client (pakai Pydantic `response_model`).
-- **Testing**: Ada 23 test otomatis pakai `pytest`. Semuanya udah hijau .
+- **Testing**: Ada 23 test otomatis pakai `pytest`.
+- **Lupa Password**: Fitur reset password via email (pakai token sekali pakai yang expired dalam 15 menit).
+- **Testing**: Ada 29 test otomatis pakai `pytest`..
 
 ## Tech Stack
 - **Framework**: Python 3.11 & FastAPI
@@ -19,6 +21,7 @@ Saya sengaja nggak pakai ORM (kayak SQLAlchemy) biar bisa langsung ngerasain nul
 - **Keamanan**: Passlib (Bcrypt) buat hash password, `python-jose` buat JWT.
 - **Testing**: Pytest & HTTPX (TestClient)
 - **Tools**: GitHub Actions (buat jalanin test otomatis tiap push), Docker.
+- **Email**: FastAPI-Mail (terintegrasi dengan Mailtrap untuk testing)
 
 ## Struktur Folder & Arsitektur
 Saya pakai pola **Router -> Service -> Repository** biar kode SQL nggak nyampur sama logika bisnis.
@@ -28,6 +31,12 @@ Saya pakai pola **Router -> Service -> Repository** biar kode SQL nggak nyampur 
 - `repositories.py`: Query SQL mentah (SELECT, INSERT, UPDATE, DELETE).
 - `schemas.py`: Validasi input/output pakai Pydantic.
 - `deps.py` & `security.py`: Satpam (cek token JWT) dan alat hash password.
+
+├── tests/
+│   ├── test_auth.py           # Test fitur login/register/ganti pass
+│   ├── test_users.py          # Test fitur CRUD user
+│   ├── test_forgot_password.py # Test fitur lupa password
+│   └── test_reset_password.py  # Test fitur reset password
 
 ## Cara Jalanin di Lokal (buat kamu atau orang lain yang mau coba)
 
@@ -64,7 +73,15 @@ DATABASE_URL=postgresql://postgres:password_kamu@localhost:5432/belajarbackend
 SECRET_KEY=rahasia-negara-jangan-dibocorin
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=60
-```
+
+# Kredensial Email (Buat Testing pakai Mailtrap)
+MAIL_USERNAME=username_mailtrap_kamu
+MAIL_PASSWORD=password_mailtrap_kamu
+MAIL_FROM=noreply@apiproject.com
+MAIL_PORT=2525
+MAIL_SERVER=sandbox.smtp.mailtrap.io
+MAIL_STARTTLS=True
+MAIL_SSL_TLS=False
 
 ### 4. Jalanin Server
 ```bash
