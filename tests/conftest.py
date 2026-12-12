@@ -36,5 +36,6 @@ def clean_users_table():
     yield
     with get_db() as conn:
         cur = conn.cursor()
+        cur.execute("DELETE FROM password_reset_tokens")
         cur.execute("DELETE FROM users")
         cur.close()

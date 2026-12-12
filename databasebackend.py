@@ -30,7 +30,7 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
-                # TAMBAHIN INI DI BAWAH TABEL USERS:
+                
         cur.execute("""
             CREATE TABLE IF NOT EXISTS password_reset_tokens (
                 id SERIAL PRIMARY KEY,

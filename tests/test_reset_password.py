@@ -1,9 +1,10 @@
+import uuid
 from databasebackend import get_db
 from datetime import datetime, timedelta, timezone
 
 def _bikin_token_dummy(user_id: int) -> str:
     """Helper: Bikin token reset manual langsung di DB buat testing."""
-    token = "token-rahasia-testing-12345"
+    token = str(uuid.uuid4())
     expires_at = datetime.now(timezone.utc) + timedelta(minutes=15)
     
     with get_db() as conn:
@@ -63,7 +64,7 @@ def test_reset_password_token_expired(client):
     user_id = me.json()["id"]
 
     # Bikin token yang expired KEMARIN
-    expired_token = "token-expired-123"
+    expired_token = f"token-expired-{uuid.uuid4()}"
     expires_at = datetime.now(timezone.utc) - timedelta(minutes=5) # Udah lewat
     
     with get_db() as conn:
