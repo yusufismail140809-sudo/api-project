@@ -26,7 +26,7 @@ class UserRepository:
 
     def get_admins(self) -> List[Dict[str, Any]]:
         cur = self._cursor()
-        cur.execute("SELECT id, kode, name, email, role, created_at FROM users WHERE role = 'admin'")
+        cur.execute("SELECT id, kode, name, email, role, created_at FROM users WHERE role ILIKE 'admin'")
         rows = [dict(r) for r in cur.fetchall()]
         cur.close()
         return rows
@@ -148,6 +148,13 @@ class UserRepository:
             "INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES (%s, %s, %s)",
             (user_id, token, expires_at),
         )
+        cur.close()
+        return True
+    
+    def delete_tokens_by_user_id(self, user_id: int) -> bool:
+        """Hapus semua token reset milik user tertentu."""
+        cur = self._cursor()
+        cur.execute("DELETE FROM password_reset_tokens WHERE user_id = %s", (user_id,))
         cur.close()
         return True
 

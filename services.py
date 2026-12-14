@@ -91,6 +91,8 @@ class UserService:
             # Biar hacker nggak bisa nebak-nebak email siapa aja yang terdaftar.
             return "Jika email terdaftar, link reset password telah dikirim."
 
+        self.repo.delete_tokens_by_user_id(user["id"])
+        
         # 1. Bikin token acak (URL-safe, aman)
         token = secrets.token_urlsafe(32)
         
