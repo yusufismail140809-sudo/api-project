@@ -1,3 +1,4 @@
+import math
 import secrets
 from datetime import datetime, timedelta, timezone
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig
@@ -144,7 +145,6 @@ class UserService:
     # --- LIST (pagination) ---
     def list_users(self, page: int, size: int, search: str) -> dict:
         rows, total = self.repo.list_paginated(page, size, search)
-        import math
         total_pages = math.ceil(total / size) if total > 0 else 1
         return {
             "meta": {
