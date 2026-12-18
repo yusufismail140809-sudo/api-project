@@ -3,8 +3,8 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig
 from config import (
-    MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM, MAIL_PORT, 
-    MAIL_SERVER, MAIL_STARTTLS, MAIL_SSL_TLS
+    MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM, MAIL_PORT,
+    MAIL_SERVER, MAIL_STARTTLS, MAIL_SSL_TLS, BASE_URL
 )
 from typing import Optional
 from databasebackend import get_db
@@ -103,7 +103,7 @@ class UserService:
         self.repo.save_reset_token(user["id"], token, expires_at)
 
         # 4. Kirim email
-        reset_link = f"http://localhost:8000/auth/reset-password?token={token}"
+        reset_link = f"{BASE_URL}/auth/reset-password?token={token}"
         html = f"""
         <h3>Reset Password</h3>
         <p>Halo {user['name']}, klik link di bawah ini untuk mereset password Anda:</p>

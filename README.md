@@ -11,7 +11,6 @@ Saya sengaja nggak pakai ORM (kayak SQLAlchemy) biar bisa langsung ngerasain nul
 - **Manajemen User**: List (dengan pagination & search), Detail, Tambah, Edit, Hapus.
 - **Otorisasi**: Endpoint tertentu butuh login. Beberapa aksi (kayak nambah user baru) khusus role `admin`.
 - **Filtering data**: Nyaring `password_hash` biar nggak ikut kebalikin ke client (pakai Pydantic `response_model`).
-- **Testing**: Ada 23 test otomatis pakai `pytest`.
 - **Lupa Password**: Fitur reset password via email (pakai token sekali pakai yang expired dalam 15 menit).
 - **Testing**: Ada 29 test otomatis pakai `pytest`.
 
