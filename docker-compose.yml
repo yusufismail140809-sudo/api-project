@@ -28,8 +28,8 @@ services:
       - ALGORITHM=HS256
       - ACCESS_TOKEN_EXPIRE_MINUTES=60
       - BASE_URL=http://localhost:8000
-      - MAIL_USERNAME=dummy_user
-      - MAIL_PASSWORD=dummy_pass
+      - MAIL_USERNAME=b3ba70eb8a1c46
+      - MAIL_PASSWORD=574334a910007a
       - MAIL_FROM=noreply@apiproject.com
       - MAIL_PORT=2525
       - MAIL_SERVER=sandbox.smtp.mailtrap.io
